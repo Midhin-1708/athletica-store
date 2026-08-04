@@ -16,6 +16,7 @@ function Header({
 }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [categoryOpen, setCategoryOpen] = useState(false);
+  const [activeNav, setActiveNav] = useState("Home");
 
   const scrollToProducts = () => {
     if (window.innerWidth >= 1024) {
@@ -40,26 +41,36 @@ function Header({
 
         <div className="hidden lg:flex items-center gap-10">
           <nav className="flex items-center gap-8">
-          <a
+        <a
   href="#Hero"
   onClick={() => {
+    setActiveNav("Home");
     setCategory("");
     setSearch("");
-    setMenuOpen(false);
+    setCategoryOpen(false);
   }}
-  className="block"
+  className={`px-4 py-2 rounded-full transition ${
+    activeNav === "Home"
+      ? "bg-blue-600 text-white"
+      : "text-gray-700 hover:bg-blue-100 hover:text-blue-600"
+  }`}
 >
   Home
 </a>
 
-         <a
+       <a
   href="#products"
   onClick={() => {
+    setActiveNav("Products");
     setCategory("");
     setSearch("");
-    setMenuOpen(false);
+    setCategoryOpen(false);
   }}
-  className="block"
+  className={`px-4 py-2 rounded-full transition ${
+    activeNav === "Products"
+      ? "bg-blue-600 text-white"
+      : "text-gray-700 hover:bg-blue-100 hover:text-blue-600"
+  }`}
 >
   Products
 </a>
@@ -106,15 +117,19 @@ function Header({
                 </div>
               )}
             </div>
-
-         <a
+<a
   href="#contact"
   onClick={() => {
+    setActiveNav("Contact");
     setCategory("");
     setSearch("");
-    setMenuOpen(false);
+    setCategoryOpen(false);
   }}
-  className="block"
+  className={`px-4 py-2 rounded-full transition ${
+    activeNav === "Contact"
+      ? "bg-blue-600 text-white"
+      : "text-gray-700 hover:bg-blue-100 hover:text-blue-600"
+  }`}
 >
   Contact
 </a>
@@ -160,14 +175,19 @@ function Header({
             </div>
 
             <nav className="space-y-5">
-             <a
+           <a
   href="#Hero"
   onClick={() => {
+    setActiveNav("Home");
     setCategory("");
     setSearch("");
     setMenuOpen(false);
   }}
-  className="block"
+  className={`block px-4 py-3 rounded-lg transition ${
+    activeNav === "Home"
+      ? "bg-blue-600 text-white"
+      : "text-gray-700 hover:bg-blue-100 hover:text-blue-600"
+  }`}
 >
   Home
 </a>
@@ -175,11 +195,16 @@ function Header({
 <a
   href="#products"
   onClick={() => {
+    setActiveNav("Products");
     setCategory("");
     setSearch("");
     setMenuOpen(false);
   }}
-  className="block"
+  className={`block px-4 py-3 rounded-lg transition ${
+    activeNav === "Products"
+      ? "bg-blue-600 text-white"
+      : "text-gray-700 hover:bg-blue-100 hover:text-blue-600"
+  }`}
 >
   Products
 </a>
@@ -187,11 +212,16 @@ function Header({
 <a
   href="#contact"
   onClick={() => {
+    setActiveNav("Contact");
     setCategory("");
     setSearch("");
     setMenuOpen(false);
   }}
-  className="block"
+  className={`block px-4 py-3 rounded-lg transition ${
+    activeNav === "Contact"
+      ? "bg-blue-600 text-white"
+      : "text-gray-700 hover:bg-blue-100 hover:text-blue-600"
+  }`}
 >
   Contact
 </a>
